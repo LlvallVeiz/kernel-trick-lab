@@ -1,0 +1,61 @@
+Hand-checkable kernel values for x=[1,2], z=[3,4] (x.z = 11, ||x-z||^2 = 8):
+  linear                     = 11  (expect 11)
+  polynomial g=0.5 c=1 d=2   = 42.25  (expect 42.25)
+  RBF gamma=0.5              = 0.018316  (expect e^-4 = 0.018316)
+  sigmoid g=0.1 c=0          = 0.800499  (expect tanh(1.1) = 0.800499)
+
+XOR (label = sign(x1*x2)): 150 train / 50 test
+  linear             train acc 0.4933  test acc 0.3600
+  polynomial deg 2   train acc 0.9933  test acc 1.0000
+  polynomial deg 3   train acc 0.9933  test acc 1.0000
+  RBF gamma=0.5      train acc 0.9933  test acc 1.0000
+  RBF gamma=2.0      train acc 0.9933  test acc 1.0000
+
+Concentric circles: 225 train / 75 test
+  linear             train acc 0.5511  test acc 0.4533
+  polynomial deg 2   train acc 0.9822  test acc 0.9333
+  polynomial deg 3   train acc 0.9822  test acc 0.9333
+  RBF gamma=0.5      train acc 0.9911  test acc 0.9867
+  RBF gamma=2.0      train acc 1.0000  test acc 0.9733
+
+Two moons: 225 train / 75 test
+  linear             train acc 0.8667  test acc 0.8533
+  polynomial deg 2   train acc 0.9111  test acc 0.8133
+  polynomial deg 3   train acc 0.9778  test acc 0.9867
+  RBF gamma=0.5      train acc 1.0000  test acc 1.0000
+  RBF gamma=2.0      train acc 0.9956  test acc 1.0000
+
+Gram-matrix PSD check (Mercer condition), XOR train set:
+  linear             PSD=true  required jitter=1.0e-12  min raw pivot=-2.500e-13
+  polynomial deg 2   PSD=true  required jitter=1.0e-12  min raw pivot=-3.534e-10
+  RBF gamma=0.5      PSD=true  required jitter=1.0e-12  min raw pivot=-8.515e-6
+  sigmoid g=1 c=0    PSD=false  required jitter=Infinity  min raw pivot=-9.708e-2
+  sigmoid g=2 c=-1   PSD=false  required jitter=Infinity  min raw pivot=-6.019e-1
+
+RBF sweep on moons (gamma x lambda; C = 1/lambda):
+  gamma   lambda      C   train acc   test acc
+   0.05   1.000      1     0.8756     0.8133
+   0.05   0.100     10     0.9022     0.8400
+   0.05   0.010    100     0.9333     0.8667
+   0.05   0.001   1000     0.9689     0.9867
+   0.20   1.000      1     0.9156     0.8533
+   0.20   0.100     10     0.9644     0.9867
+   0.20   0.010    100     0.9911     1.0000
+   0.20   0.001   1000     0.9956     0.9867
+   0.50   1.000      1     0.9733     0.9867
+   0.50   0.100     10     1.0000     1.0000
+   0.50   0.010    100     0.9956     1.0000
+   0.50   0.001   1000     0.9956     1.0000
+   1.00   1.000      1     1.0000     1.0000
+   1.00   0.100     10     0.9956     1.0000
+   1.00   0.010    100     0.9956     1.0000
+   1.00   0.001   1000     0.9956     1.0000
+   2.00   1.000      1     0.9956     1.0000
+   2.00   0.100     10     0.9956     1.0000
+   2.00   0.010    100     0.9956     1.0000
+   2.00   0.001   1000     0.9956     1.0000
+   5.00   1.000      1     0.9956     1.0000
+   5.00   0.100     10     0.9956     1.0000
+   5.00   0.010    100     1.0000     1.0000
+   5.00   0.001   1000     1.0000     1.0000
+  best test accuracy 1.0000 at gamma=0.2, lambda=0.01 (C=100)
